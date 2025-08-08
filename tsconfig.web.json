@@ -11,9 +11,13 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@renderer/*": [
-        "src/renderer/src/*"
-      ]
+      "@/*": ["src/renderer/src/*"],
+      "@components/*": ["src/renderer/src/components/*"],
+      "@ui/*": ["src/renderer/src/components/ui/*"],
+      "@lib/*": ["src/renderer/src/lib/*"],
+      "@hooks/*": ["src/renderer/src/hooks/*"],
+      "src/*": ["src/renderer/src/*"]
+
     }
   }
 }

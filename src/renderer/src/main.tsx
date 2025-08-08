@@ -1,14 +1,23 @@
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
+import {
+	RouterProvider,
+	createRouter,
+	createHashHistory,
+} from "@tanstack/react-router";
 import "./assets/main.css";
-
-// Import the generated route tree
 import { routeTree } from "./routeTree.gen";
 
-// Create a new router instance
+// Ensure hash-based routing starts at '/'
+if (typeof window !== "undefined" && !window.location.hash) {
+	// Use replace so it doesn't create an extra history entry
+	window.location.replace("#/");
+}
+
+// Create a new router instance with hash history for Electron
 const router = createRouter({
 	routeTree,
+	history: createHashHistory(),
 	defaultPreload: "intent",
 });
 
