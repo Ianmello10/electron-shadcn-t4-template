@@ -1,5 +1,6 @@
 import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export const Route = createRootRoute({
 	component: RootComponent,
@@ -7,7 +8,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
 	return (
-		<>
+		<ThemeProvider>
 			<div className="p-2 flex gap-2 text-lg">
 				<Link
 					to="/"
@@ -30,6 +31,6 @@ function RootComponent() {
 			<hr />
 			<Outlet />
 			<TanStackRouterDevtools position="bottom-right" />
-		</>
+		</ThemeProvider>
 	);
 }
